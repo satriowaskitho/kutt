@@ -40,7 +40,9 @@ services:
     expose:
       - 3306
   redis:
-    image: redis:alpine
+    build:
+      context: .
+      dockerfile: redis.Dockerfile
     restart: always
     expose:
       - 6379

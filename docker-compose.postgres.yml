@@ -35,7 +35,9 @@ services:
       timeout: 5s
       retries: 5
   redis:
-    image: redis:alpine
+    build:
+      context: .
+      dockerfile: redis.Dockerfile
     restart: always
     expose:
       - 6379
